@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Tes Analogi Kata AKMIL</title>
+<style>
+body{
+  font-family:Arial, sans-serif;
+  background:#eaeaea;
+  padding:20px;
+}
+.container{
+  background:white;
+  max-width:900px;
+  margin:auto;
+  padding:20px;
+  border-radius:8px;
+}
+h1{text-align:center;}
+.soal{margin-bottom:18px;}
+button{
+  padding:12px 25px;
+  background:#111;
+  color:white;
+  border:none;
+  border-radius:6px;
+  cursor:pointer;
+}
+#hasil{
+  margin-top:25px;
+  font-weight:bold;
+  font-size:18px;
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+<h1>Tes Analogi Kata – Level AKMIL</h1>
+
+<form id="quiz">
+<script>
+const soal = [
+["Abstrak : Konkrit = Teoretis : ?", ["Praktis","Nyata","Ilmiah","Logis"],0],
+["Pedang : Baja = Busur : ?", ["Anak panah","Kayu","Tali","Logam"],1],
+["Haus : Minum = Lelah : ?", ["Istirahat","Tidur","Berhenti","Duduk"],0],
+["Api : Oksigen = Manusia : ?", ["Udara","Makanan","Energi","Air"],1],
+["Hak : Kewajiban = Privilege : ?", ["Tanggung jawab","Kekuasaan","Aturan","Keistimewaan"],0],
+["Komandan : Strategi = Prajurit : ?", ["Taktik","Perintah","Disiplin","Formasi"],1],
+["Ilusi : Semu = Fakta : ?", ["Nyata","Data","Bukti","Benar"],0],
+["Relatif : Mutlak = Dinamis : ?", ["Statis","Berubah","Kaku","Tetap"],0],
+["Senyawa : Unsur = Kalimat : ?", ["Kata","Huruf","Makna","Bahasa"],0],
+["Kronologi : Waktu = Topografi : ?", ["Wilayah","Peta","Kontur","Lokasi"],2],
+["Deduksi : Umum = Induksi : ?", ["Khusus","Logika","Data","Hipotesis"],0],
+["Rasional : Logika = Emosional : ?", ["Perasaan","Hati","Empati","Naluri"],0],
+["Sinyal : Gelombang = Aroma : ?", ["Zat","Bau","Udara","Partikel"],3],
+["Struktur : Bangunan = Anatomi : ?", ["Tubuh","Organ","Rangka","Otot"],0],
+["Hipotesis : Penelitian = Dakwaan : ?", ["Pengadilan","Hukum","Tersangka","Sidang"],0],
+["Padi : Panen = Ilmu : ?", ["Ujian","Belajar","Pengalaman","Hasil"],3],
+["Cahaya : Spektrum = Suara : ?", ["Frekuensi","Nada","Getaran","Resonansi"],1],
+["Stimulasi : Respon = Perintah : ?", ["Pelaksanaan","Tindakan","Reaksi","Ketaatan"],2],
+["Paradigma : Pola = Ideologi : ?", ["Prinsip","Keyakinan","Sistem","Pandangan"],3],
+["Akselerasi : Kecepatan = Inflasi : ?", ["Harga","Ekonomi","Uang","Pasar"],0],
+["Sensorik : Indra = Motorik : ?", ["Gerak","Otot","Refleks","Tindakan"],0],
+["Defisit : Kekurangan = Surplus : ?", ["Kelebihan","Cadangan","Tambahan","Margin"],0],
+["Konstitusi : Negara = Anggaran Dasar : ?", ["Organisasi","Perusahaan","Pemerintah","Institusi"],0],
+["Simbol : Makna = Isyarat : ?", ["Pesan","Tanda","Kode","Gerakan"],0],
+["Integritas : Moral = Disiplin : ?", ["Aturan","Ketaatan","Ketertiban","Tanggung jawab"],1]
+];
+
+document.write(
+  soal.map((s,i)=>`
+  <div class="soal">
+    <p>${i+1}. ${s[0]}</p>
+    ${s[1].map((p,j)=>`
+      <input type="radio" name="q${i}" value="${j}"> ${p}<br>
+    `).join("")}
+  </div>
+  `).join("")
+);
+</script>
+
+<button type="button" onclick="hitung()">SELESAI</button>
+</form>
+
+<div id="hasil"></div>
+</div>
+
+<script>
+function hitung(){
+  let benar=0;
+  soal.forEach((s,i)=>{
+    const jwb=document.querySelector(`input[name="q${i}"]:checked`);
+    if(jwb && parseInt(jwb.value)===s[2]) benar++;
+  });
+  let salah=soal.length-benar;
+  let nilai=(benar/soal.length)*100;
+
+  document.getElementById("hasil").innerHTML=
+    `Benar: ${benar}<br>
+     Salah: ${salah}<br>
+     Nilai: ${nilai.toFixed(0)}<br><br>
+     ${nilai>=70 ? "STATUS: LULUS" : "STATUS: TIDAK LULUS"}`;
+}
+</script>
+
+</body>
+</html>
